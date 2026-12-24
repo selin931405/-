@@ -59,7 +59,6 @@ class _VideoHomePageState extends State<VideoHomePage> {
   final List<LocalVideo> _videos = [];
   int _currentIndex = 0;
   bool _loading = true;
-  bool _parentMode = false;
 
   @override
   void initState() {
@@ -115,7 +114,6 @@ class _VideoHomePageState extends State<VideoHomePage> {
     if (mounted) {
       setState(() {
         _currentIndex = _videos.isEmpty ? 0 : _videos.length - 1;
-        _parentMode = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('ویدئوها به کتابخانه آفلاین اضافه شدند.')),
@@ -181,7 +179,6 @@ class _VideoHomePageState extends State<VideoHomePage> {
     );
     if (!mounted) return;
     if (answer == (first + second).toString()) {
-      setState(() => _parentMode = true);
       await showModalBottomSheet<void>(
         context: context,
         showDragHandle: true,
@@ -209,7 +206,6 @@ class _VideoHomePageState extends State<VideoHomePage> {
                 OutlinedButton(
                   onPressed: () {
                     Navigator.pop(context);
-                    setState(() => _parentMode = false);
                   },
                   child: const Text('بازگشت به حالت کودک'),
                 ),
